@@ -1,0 +1,28 @@
+services:
+  pcs1stop:
+    build: .
+    image: pcs1stop:latest
+    container_name: pcs1stop
+    ports:
+      - "${APP_PORT:-8007}:8007"
+    environment:
+      TZ: "Asia/Ho_Chi_Minh"
+      KRB5CCNAME: "FILE:/krb5/${KRB5_CCACHE_FILE:-ccache}"
+      WORKERHUB_APP_TOKEN: "${WORKERHUB_APP_TOKEN:-}"
+    volumes:
+      - "${KRB5_CCACHE_DIR:?set KRB5_CCACHE_DIR in .env}:/krb5"
+      - "./data:/app/data"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8007/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - default
+      - workerhub_default
+
+networks:
+  workerhub_default:
+    external: true

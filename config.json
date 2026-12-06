@@ -1,0 +1,64 @@
+{
+  "paths": {
+    "alarm_map": "DpcConfig/V1.00/AlarmIdMapping.xml"
+  },
+  "checker": {
+    "skip_workflow_check": true,
+    "bin_digit_exceptions": {
+      "IB": [
+        "1",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "FB": [
+        "100",
+        "500",
+        "600",
+        "700",
+        "800"
+      ],
+      "DB": [
+        "1000000",
+        "5000000",
+        "6000000",
+        "7000000",
+        "8000000"
+      ]
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8007,
+    "public_url": "http://ppv-pcs1stop-ss.intel.com",
+    "websocket": false,
+    "compression": false
+  },
+  "ui": {
+    "product": "SST"
+  },
+  "program_bins": {
+    "datasources": [
+      "VN_PROD_ARIES",
+      "SVC_PROD_ARIES"
+    ],
+    "cleanup_at": "00:00"
+  },
+  "workerhub": {
+    "url": "http://workerhub-api-1:8000",
+    "script_id": "272b1d1c-af2d-405f-b244-368e352151da",
+    "script_version": "1.0.2",
+    "worker_group": "ppv-pcs1stop-workers",
+    "poll_interval_s": 2.0,
+    "timeout_s": 60.0
+  },
+  "oracle": {
+    "portable_dir": "pcs_oracle_portable",
+    "alias": [
+      "VN.ARIES",
+      "SVC.ARIES"
+    ]
+  }
+}

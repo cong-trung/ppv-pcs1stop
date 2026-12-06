@@ -1,0 +1,13 @@
+.venv
+.git
+__pycache__
+*.py[cod]
+*.keytab
+*.ccache
+**/*.keytab
+**/*.ccache
+.cache
+.env
+.env.*
+data/
+dist/
