@@ -12,3 +12,4 @@ worker/*.log*
 dist/
 pcs_oracle_portable/database_config
 pcs_oracle_portable/oracle_client
+.env
